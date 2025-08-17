@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aadinath Shopping - Premium Online Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8b5cf6;
+      border-radius: 4px;
+    }
+    /* Cart slide-in animation */
+    @keyframes slideIn {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    .animate-slide-in {
+      animation: slideIn 0.3s forwards;
+    }
+    /* Product card hover effect */
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 font-sans">
+  <!-- Header/Navigation -->
+  <header class="bg-purple-900 text-white shadow-lg sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <div class="flex items-center space-x-2">
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5c5badd6-c0bc-4668-b20c-79009698f8c4.png" alt="Aadinath Shopping logo with purple and gold lotus symbol" class="h-10">
+        <h1 class="text-2xl font-bold">Aadinath Shopping</h1>
+      </div>
+      
+      <div class="flex items-center space-x-6">
+        <div class="relative">
+          <input type="text" placeholder="Search products..." class="px-4 py-2 rounded-full text-gray-800 focus:outline-none focus:ring-2 focus:ring-purple-500 w-64">
+          <button class="absolute right-3 top-2 text-purple-800">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+        
+        <button id="cart-toggle" class="relative">
+          <i class="fas fa-shopping-cart text-2xl"></i>
+          <span id="cart-count" class="absolute -top-2 -right-2 bg-yellow-400 text-purple-900 text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+        </button>
+        
+        <button class="bg-purple-700 hover:bg-purple-600 px-4 py-2 rounded-lg transition">
+          <i class="fas fa-user mr-2"></i>Sign In
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-r from-purple-800 to-purple-600 text-white py-16">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-4xl font-bold mb-4">Premium Shopping Experience</h2>
+      <p class="text-xl mb-8 max-w-2xl mx-auto">Discover handpicked products with the highest quality standards</p>
+      <button class="bg-yellow-400 hover:bg-yellow-300 text-purple-900 font-bold py-3 px-6 rounded-full text-lg transition transform hover:scale-105">
+        Shop Now <i class="fas fa-arrow-right ml-2"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="py-8 bg-white">
+    <div class="container mx-auto px-4">
+      <h3 class="text-2xl font-semibold mb-6 text-gray-800">Shop by Category</h3>
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+        <button class="category-btn bg-purple-100 hover:bg-purple-200 text-purple-800 py-3 px-4 rounded-lg transition flex flex-col items-center">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3c2e132d-5669-4df0-9754-c063cfe7cf22.png" alt="Smartphone in hand with app interface visible" class="h-12 w-12 mb-2">
+          <span>Electronics</span>
+        </button>
+        <button class="category-btn bg-purple-100 hover:bg-purple-200 text-purple-800 py-3 px-4 rounded-lg transition flex flex-col items-center">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6905c95b-081d-4dbd-840c-62aad68ae723.png" alt="Man posing in stylish casual outfit with accessories" class="h-12 w-12 mb-2">
+          <span>Fashion</span>
+        </button>
+        <button class="category-btn bg-purple-100 hover:bg-purple-200 text-purple-800 py-3 px-4 rounded-lg transition flex flex-col items-center">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5344f8e8-f25e-4c91-8d8a-d8d227aa2dd4.png" alt="Modern living room with comfortable sofa and coffee table" class="h-12 w-12 mb-2">
+          <span>Home</span>
+        </button>
+        <button class="category-btn bg-purple-100 hover:bg-purple-200 text-purple-800 py-3 px-4 rounded-lg transition flex flex-col items-center">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c684ce0e-15b2-4ad6-8472-e322cada2c2c.png" alt="Variety of fruits and vegetables on wooden table" class="h-12 w-12 mb-2">
+          <span>Groceries</span>
+        </button>
+        <button class="category-btn bg-purple-100 hover:bg-purple-200 text-purple-800 py-3 px-4 rounded-lg transition flex flex-col items-center">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9f61ba87-2d7b-468b-b10e-270a63fe4cbd.png" alt="Young child playing with educational wooden toys" class="h-12 w-12 mb-2">
+          <span>Kids</span>
+        </button>
+        <button class="category-btn bg-purple-100 hover:bg-purple-200 text-purple-800 py-3 px-4 rounded-lg transition flex flex-col items-center">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8d06874c-b4f4-4055-8438-d2e2b5c373ed.png" alt="Fitness equipment with dumbbells and yoga mat" class="h-12 w-12 mb-2">
+          <span>Fitness</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="py-12 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <div class="flex justify-between items-center mb-8">
+        <h3 class="text-2xl font-semibold text-gray-800">Featured Products</h3>
+        <div class="flex space-x-2">
+          <button class="product-nav-btn bg-white hover:bg-purple-100 text-purple-800 w-10 h-10 rounded-full flex items-center justify-center">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button class="product-nav-btn bg-white hover:bg-purple-100 text-purple-800 w-10 h-10 rounded-full flex items-center justify-center">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <!-- Product Card 1 -->
+        <div class="product-card bg-white rounded-xl shadow-md overflow-hidden transition-transform duration-300">
+          <div class="relative">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9bc1572f-19c8-4990-b1c0-8856ecfb3b2e.png" alt="Latest model smartphone with edge-to-edge display showing high quality interface" class="w-full h-48 object-cover">
+            <span class="absolute top-2 right-2 bg-yellow-400 text-purple-900 text-xs font-bold px-2 py-1 rounded">BEST SELLER</span>
+          </div>
+          <div class="p-4">
+            <h4 class="font-semibold text-lg mb-1">Ultra Pro Smartphone</h4>
+            <div class="flex items-center mb-2">
+              <div class="flex text-yellow-400">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+              <span class="text-gray-500 text-sm ml-1">(1,024)</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-purple-800">$899.99</span>
+              <button class="add-to-cart-btn bg-purple-600 hover:bg-purple-700 text-white w-10 h-10 rounded-full flex items-center justify-center transition">
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Product Card 2 -->
+        <div class="product-card bg-white rounded-xl shadow-md overflow-hidden transition-transform duration-300">
+          <div class="relative">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2f46eb9e-498f-4d38-9dd1-b286355d244a.png" alt="Professional noise-cancelling headphones with premium leather ear cushions" class="w-full h-48 object-cover">
+          </div>
+          <div class="p-4">
+            <h4 class="font-semibold text-lg mb-1">Studio Pro Headphones</h4>
+            <div class="flex items-center mb-2">
+              <div class="flex text-yellow-400">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="far fa-star"></i>
+              </div>
+              <span class="text-gray-500 text-sm ml-1">(782)</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-purple-800">$249.99</span>
+              <button class="add-to-cart-btn bg-purple-600 hover:bg-purple-700 text-white w-10 h-10 rounded-full flex items-center justify-center transition">
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Product Card 3 -->
+        <div class="product-card bg-white rounded-xl shadow-md overflow-hidden transition-transform duration-300">
+          <div class="relative">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c3aea3db-dbec-49cb-a745-17110dc9b2d6.png" alt="Modern smartwatch with customizable watch face showing fitness metrics" class="w-full h-48 object-cover">
+            <span class="absolute top-2 right-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">SALE</span>
+          </div>
+          <div class="p-4">
+            <h4 class="font-semibold text-lg mb-1">Fitness Tracker Pro</h4>
+            <div class="flex items-center mb-2">
+              <div class="flex text-yellow-400">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <span class="text-gray-500 text-sm ml-1">(1,542)</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <div>
+                <span class="text-gray-500 line-through mr-2">$199.99</span>
+                <span class="font-bold text-purple-800">$149.99</span>
+              </div>
+              <button class="add-to-cart-btn bg-purple-600 hover:bg-purple-700 text-white w-10 h-10 rounded-full flex items-center justify-center transition">
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Product Card 4 -->
+        <div class="product-card bg-white rounded-xl shadow-md overflow-hidden transition-transform duration-300">
+          <div class="relative">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7b885d34-7b0e-465d-a086-3a07d57c5c0c.png" alt="Sleek laptop with high-resolution display on wooden table" class="w-full h-48 object-cover">
+          </div>
+          <div class="p-4">
+            <h4 class="font-semibold text-lg mb-1">Premium Ultrabook</h4>
+            <div class="flex items-center mb-2">
+              <div class="flex text-yellow-400">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+              <span class="text-gray-500 text-sm ml-1">(2,315)</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-purple-800">$1,299.99</span>
+              <button class="add-to-cart-btn bg-purple-600 hover:bg-purple-700 text-white w-10 h-10 rounded-full flex items-center justify-center transition">
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deals Section -->
+  <section class="py-12 bg-white">
+    <div class="container mx-auto px-4">
+      <h3 class="text-2xl font-semibold mb-8 text-gray-800">Today's Special Deals</h3>
+      
+      <div class="bg-gradient-to-r from-purple-100 to-purple-50 rounded-xl p-6 md:p-8">
+        <div class="flex flex-col md:flex-row">
+          <div class="md:w-1/2 mb-6 md:mb-0 md:pr-6">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9d657dcc-658e-48d8-b80d-24a5053c4853.png" alt="Variety of premium kitchen appliances including blender, mixer, and food processor" class="w-full rounded-lg shadow-md">
+          </div>
+          <div class="md:w-1/2">
+            <span class="bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-3 inline-block">LIMITED TIME</span>
+            <h4 class="text-2xl font-bold text-purple-900 mb-3">Kitchen Essentials Bundle</h4>
+            <p class="text-gray-700 mb-4">Get all your kitchen needs in one package with 40% off on our premium selection of appliances.</p>
+            <div class="flex items-center mb-5">
+              <span class="text-3xl font-bold text-purple-900">$299.99</span>
+              <span class="text-xl text-gray-500 line-through ml-3">$499.99</span>
+            </div>
+            <div class="flex space-x-4">
+              <button class="bg-purple-700 hover:bg-purple-800 text-white px-6 py-3 rounded-full font-medium transition transform hover:scale-105">
+                <i class="fas fa-cart-plus mr-2"></i> Add to Cart
+              </button>
+              <button class="border-2 border-purple-700 text-purple-700 hover:bg-purple-50 px-6 py-3 rounded-full font-medium transition transform hover:scale-105">
+                <i class="far fa-heart mr-2"></i> Save
+              </button>
+            </div>
+            <div class="mt-5 bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded">
+              <div class="flex">
+                <div>
+                  <i class="fas fa-bolt text-yellow-500 mr-3 mt-1"></i>
+                </div>
+                <div>
+                  <p class="text-sm text-yellow-700 font-medium">Only 3 bundles left at this price!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shopping Cart (Hidden by default) -->
+  <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full md:w-96 bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 overflow-y-auto">
+    <div class="p-6">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="text-xl font-bold text-gray-800">Your Shopping Cart</h3>
+        <button id="cart-close" class="text-gray-500 hover:text-gray-700">
+          <i class="fas fa-times text-2xl"></i>
+        </button>
+      </div>
+      
+      <div id="cart-items" class="mb-4">
+        <div class="text-center py-10">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b05403db-93e2-4f26-8d3c-725cbc5a93a7.png" alt="Empty shopping cart illustration with faded background" class="mx-auto opacity-30 mb-4">
+          <p class="text-gray-500">Your cart is empty</p>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-200 pt-4">
+        <div class="flex justify-between mb-2">
+          <span class="text-gray-600">Subtotal</span>
+          <span id="cart-subtotal" class="font-medium">$0.00</span>
+        </div>
+        <div class="flex justify-between mb-4">
+          <span class="text-gray-600">Shipping</span>
+          <span class="font-medium">FREE</span>
+        </div>
+        <div class="flex justify-between text-lg font-bold mb-6">
+          <span>Total</span>
+          <span id="cart-total" class="text-purple-800">$0.00</span>
+        </div>
+        
+        <button class="w-full bg-purple-700 hover:bg-purple-800 text-white py-3 rounded-lg font-medium transition flex items-center justify-center">
+          Proceed to Checkout <i class="fas fa-arrow-right ml-2"></i>
+        </button>
+        
+        <div class="mt-4 text-center text-sm text-gray-500">
+          <p>Secure checkout powered by Aadinath</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <h5 class="text-lg font-semibold mb-4">Aadinath Shopping</h5>
+          <p class="text-gray-400 mb-4">Premium online shopping experience with guaranteed quality and fast delivery.</p>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        
+        <div>
+          <h5 class="text-lg font-semibold mb-4">Shop</h5>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-white">New Arrivals</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white">Best Sellers</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white">Deals</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white">Gift Cards</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h5 class="text-lg font-semibold mb-4">Customer Service</h5>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-white">Contact Us</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white">FAQs</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white">Shipping Policy</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white">Returns & Exchanges</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h5 class="text-lg font-semibold mb-4">Newsletter</h5>
+          <p class="text-gray-400 mb-4">Subscribe to get updates on new products and special offers.</p>
+          <div class="flex">
+            <input type="email" placeholder="Your email" class="px-4 py-2 rounded-l-lg focus:outline-none text-gray-900 w-full">
+            <button class="bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded-r-lg transition">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-gray-400 mb-4 md:mb-0">© 2023 Aadinath Shopping. All rights reserved.</p>
+        <div class="flex space-x-6">
+          <a href="#" class="text-gray-400 hover:text-white">Privacy Policy</a>
+          <a href="#" class="text-gray-400 hover:text-white">Terms of Service</a>
+          <a href="#" class="text-gray-400 hover:text-white">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Cart functionality
+    const cart = {
+      items: [],
+      count: 0,
+      subtotal: 0,
+      // Sample products data
+      products: [
+        {
+          id: 1,
+          name: "Ultra Pro Smartphone",
+          price: 899.99,
+          image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4bcd05dc-d172-488a-b285-4381a68ecabc.png",
+          alt: "Premium smartphone with high resolution display"
+        },
+        {
+          id: 2,
+          name: "Studio Pro Headphones",
+          price: 249.99,
+          image: "https://placehold.co/100x100",
+          alt: "Professional headphones with padded ear cushions"
+        },
+        {
+          id: 3,
+          name: "Fitness Tracker Pro",
+          price: 149.99,
+          image: "https://placehold.co/100x100",
+          alt: "Sleek fitness tracker with heart rate monitoring"
+        },
+        {
+          id: 4,
+          name: "Premium Ultrabook",
+          price: 1299.99,
+          image: "https://placehold.co/100x100",
+          alt: "Thin and light premium laptop computer"
+        }
+      ],
+      
+      // Add item to cart
+      addItem(productId) {
+        const product = this.products.find(p => p.id === productId);
+        if (product) {
+          const existingItem = this.items.find(item => item.id === productId);
+          if (existingItem) {
+            existingItem.quantity += 1;
+          } else {
+            this.items.push({
+              ...product,
+              quantity: 1
+            });
+          }
+          this.updateCart();
+        }
+      },
+      
+      // Remove item from cart
+      removeItem(productId) {
+        const itemIndex = this.items.findIndex(item => item.id === productId);
+        if (itemIndex !== -1) {
+          this.items.splice(itemIndex, 1);
+          this.updateCart();
+        }
+      },
+      
+      // Update quantity of cart item
+      updateQuantity(productId, newQuantity) {
+        const item = this.items.find(item => item.id === productId);
+        if (item) {
+          item.quantity = Math.max(1, newQuantity);
+          this.updateCart();
+        }
+      },
+      
+      // Calculate cart totals
+      calculateTotals() {
+        this.count = this.items.reduce((total, item) => total + item.quantity, 0);
+        this.subtotal = this.items.reduce((total, item) => total + (item.price * item.quantity), 0);
+      },
+      
+      // Update cart UI
+      updateCart() {
+        this.calculateTotals();
+        
+        // Update cart count
+        document.getElementById('cart-count').textContent = this.count;
+        
+        // Update cart items
+        const cartItemsContainer = document.getElementById('cart-items');
+        
+        if (this.items.length === 0) {
+          cartItemsContainer.innerHTML = `
+            <div class="text-center py-10">
+              <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2e96d8c6-faf2-493d-b752-f82f83e2959d.png" alt="Empty shopping cart illustration showing no items" class="mx-auto opacity-30 mb-4">
+              <p class="text-gray-500">Your cart is empty</p>
+            </div>
+          `;
+        } else {
+          let cartItemsHTML = '';
+          
+          this.items.forEach(item => {
+            cartItemsHTML += `
+              <div class="cart-item flex mb-4 pb-4 border-b border-gray-200">
+                <div class="flex-shrink-0 mr-4">
+                  <img src="${item.image}" alt="${item.alt}" class="w-16 h-16 object-cover rounded">
+                </div>
+                <div class="flex-grow">
+                  <h4 class="font-medium text-gray-800">${item.name}</h4>
+                  <p class="text-purple-600 font-bold">$${item.price.toFixed(2)}</p>
+                  <div class="flex items-center mt-2">
+                    <button class="quantity-btn border border-gray-300 px-2 py-1 rounded-l hover:bg-gray-100" data-id="${item.id}" data-action="decrease">-</button>
+                    <span class="border-t border-b border-gray-300 px-4 py-1 text-center w-12">${item.quantity}</span>
+                    <button class="quantity-btn border border-gray-300 px-2 py-1 rounded-r hover:bg-gray-100" data-id="${item.id}" data-action="increase">+</button>
+                  </div>
+                </div>
+                <div class="flex-shrink-0 ml-4">
+                  <button class="remove-item-btn text-red-500 hover:text-red-700 align-middle" data-id="${item.id}">
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </div>
+              </div>
+            `;
+          });
+          
+          cartItemsContainer.innerHTML = cartItemsHTML;
+        }
+        
+        // Update totals
+        document.getElementById('cart-subtotal').textContent = `$${this.subtotal.toFixed(2)}`;
+        document.getElementById('cart-total').textContent = `$${this.subtotal.toFixed(2)}`;
+        
+        // Add event listeners to new buttons
+        document.querySelectorAll('.quantity-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const productId = parseInt(btn.getAttribute('data-id'));
+            const action = btn.getAttribute('data-action');
+            const item = this.items.find(item => item.id === productId);
+            
+            if (item) {
+              if (action === 'increase') {
+                this.updateQuantity(productId, item.quantity + 1);
+              } else if (action === 'decrease') {
+                this.updateQuantity(productId, item.quantity - 1);
+              }
+            }
+          });
+        });
+        
+        document.querySelectorAll('.remove-item-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const productId = parseInt(btn.getAttribute('data-id'));
+            this.removeItem(productId);
+          });
+        });
+      }
+    };
+    
+    // Toggle cart visibility
+    document.getElementById('cart-toggle').addEventListener('click', () => {
+      document.getElementById('cart-sidebar').classList.toggle('translate-x-full');
+    });
+    
+    document.getElementById('cart-close').addEventListener('click', () => {
+      document.getElementById('cart-sidebar').classList.add('translate-x-full');
+    });
+    
+    // Add to cart buttons
+    document.querySelectorAll('.add-to-cart-btn').forEach((btn, index) => {
+      btn.addEventListener('click', () => {
+        const productId = index + 1; // IDs are 1-based in our sample data
+        cart.addItem(productId);
+        
+        // Show cart if it's hidden
+        document.getElementById('cart-sidebar').classList.remove('translate-x-full');
+        
+        // Add animation
+        document.getElementById('cart-count').classList.add('animate-bounce');
+        setTimeout(() => {
+          document.getElementById('cart-count').classList.remove('animate-bounce');
+        }, 1000);
+      });
+    });
+    
+    // Category buttons
+    document.querySelectorAll('.category-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        // In a real app, this would filter products
+        alert(`Category "${btn.textContent.trim()}" selected!`);
+      });
+    });
+  </script>
+</body>
+</html>
+
